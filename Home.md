@@ -1,9 +1,13 @@
-#### How to write Koshry Rules?
+## How to write Koshry Rules?
+
+Two options:
+### 1. Write a custom rule
+  - A new post about [How to write a custom Koshry rule]() is coming.
+### 2. Use the ready rules from Koshry
 
 Koshry has ready rules to apply on the git diff of your pull request:
 
-
-#### 1. Line Rule
+#### Line Rule
 - Use it when you want to apply a condition to all of the added and modified lines in the pull request.
 - if the condition is met, Koshry will add a new issue to the report.
 - The added issue contains the file path, line number, level of issue and the report title.
