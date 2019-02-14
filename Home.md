@@ -6,21 +6,35 @@ Koshry has ready rules to apply on the git diff of your pull request:
 #### 1. Line Rule
 - Use it when you want to apply a condition to all of the added and modified lines in the pull request.
 - if the condition is met, Koshry will add a new issue to the report.
-- The added issue contains the file path and line number.
+- The added issue contains the file path, line number, level of issue and the report title.
 
 ```kotlin
 val rule = lineRule {
-    condition = { file , line -> line.text.contains("android.util.Log") }
     reportTitle = "Don't use android.util.Log, use our custom Logger"
     issueLevel = WARN()
+    condition = { file , line -> line.text.contains("android.util.Log") }
 }
 ```
 
 - The generated issue will be like this screenshot:
 <img align="center" width="600" alt="Koshry Line Rule" src="https://user-images.githubusercontent.com/8615768/52756889-6953a480-3035-11e9-9d77-49298ecc82ef.png">
 
+#### 2. File Rule
+- Use it when you want to apply a condition to all of the added and modified files in the pull request.
+- if the condition is met, Koshry will add a new issue to the report.
+- The added issue contains the file path, level of issue and the report title.
 
-#### 2. Protected File Rule
+```kotlin
+val rule = fileRule {
+    reportTitle = "Don't add new Java files, use Kotlin instead."
+    issueLevel = ERROR()
+    condition = { file ->
+        file.isAdded && file.name.endsWith(".java")
+    }
+}
+```
+
+#### 3. Protected File Rule
 - Protect a list of files to be changed by any pull request author.
 - Exclude some an author or more from this rule if you want.
 
