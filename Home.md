@@ -52,5 +52,3 @@ val rule = protectedFileRule {
 }
 ```
 
-- [Your first Koshry rule]()
-
