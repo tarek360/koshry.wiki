@@ -2,7 +2,7 @@
 
 Two options:
 ### 1. Write a custom rule
-  - A new post about [How to write a custom Koshry rule]() is coming.
+  - [Your first custom Koshry rule](https://medium.com/@Tarek360/your-first-koshry-rule-c6648ac34ca2).
 ### 2. Use the ready rules from Koshry
 
 Koshry has ready rules to apply on the git diff of your pull request:
